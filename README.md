@@ -8,13 +8,15 @@ Tale Table은 **AI가 게임 마스터(GM)를 맡는 1인용 웹 TRPG**입니다
 
 ![타이틀 화면](docs/screenshots/01_title_v3.jpg)
 
-🌐 **게임 소개 페이지**: https://plexian03127.github.io/TaleTable/
+🌐 **게임 소개 페이지**: https://taletable.pages.dev/ (게임 바로 시작: https://taletable.pages.dev/play/)
+
+- 같은 내용이 GitHub Pages(https://plexian03127.github.io/TaleTable/)에도 배포되어 있습니다.
 
 ## ▶ 플레이
 
 **로그인 없이 바로 플레이 가능, Claude 계정이 있으면 원활하게 플레이 가능**
 
-- **로그인 없이 플레이**: 설치 없이 바로 시작할 수 있습니다. AI는 Google Gemini(`gemini-3.5-flash-lite`, 한도·과부하 시 `gemini-3.1-flash-lite`로 자동 교체)로 동작합니다.
+- **로그인 없이 플레이**: https://taletable.pages.dev/play/ — 설치 없이 바로 시작할 수 있습니다. AI는 Google Gemini(`gemini-3.5-flash-lite`, 한도·과부하 시 `gemini-3.1-flash-lite`로 자동 교체)로 동작합니다.
 - **Claude 계정으로 플레이**: https://claude.ai/artifact/M2Ebvt1csWb9ezcwmfuFSE
   - Claude 계정으로 로그인하면 더 원활하게 플레이할 수 있습니다. AI 사용량은 플레이어 본인 Claude 요금제에서 차감되며, 서버나 API 키가 필요 없습니다.
 - **이 저장소의 파일로 실행하는 경우**
