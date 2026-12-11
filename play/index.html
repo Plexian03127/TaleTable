@@ -739,10 +739,17 @@ function tearPoly(w,h,seed,deep){
 function tearEl(el,seed){if(el&&el.offsetWidth&&el.offsetHeight){const t=tearPoly(el.offsetWidth,el.offsetHeight,seed,el.matches("#title .in")?.085:.035);el.style.setProperty("--tear",t.poly);el.style.setProperty("--crack",t.crack)}}
 /* ===== AI 어댑터: claude.ai 안이면 계정 연결, 밖(로그인 없이 플레이)이면 내장 Gemini 키 ===== */
 /* 키 난독화: 솔트 해시 → xorshift 난수열로 조각 순서·XOR 마스크를 만들고 가짜 조각을 섞어 둠 (보기 어렵게 할 뿐 암호화는 아님) */
-/* GitHub 공개본: API 키는 보안을 위해 제거했습니다. 직접 실행하려면 아래 따옴표 안에 본인 Gemini API 키를 넣으세요.
-   (키를 넣은 파일은 공개 저장소에 올리지 마세요. 키가 없으면 claude.ai 밖에서는 기본 서술로 진행됩니다.) */
-const GEMINI_API_KEY="";
-const _k=()=>GEMINI_API_KEY;
+const _D=["mBOGg6Ig","U9XiTW77","3O7i7DDn","uhUHLN0T","6gvUif0Y","i8ux7z3u","cXKK67o=","Rcr3xRuy","RQF0TdsF","ky744pnR","WsTI9IhC","Y4MYiUHs","LGXwpfLX","lHV5nvL+","P2zpoD+M","hyUgAR47"],_R=9;
+const _k=()=>{
+  const s=["TT\u00b7gm\u00b7v1\u00b7","tale","table"].join("");
+  let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}
+  let x=h||1;const r=()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x};
+  const n=_D.length,p=Array.from({length:n},(_,i)=>i);
+  for(let i=n-1;i>0;i--){const k=r()%(i+1);[p[i],p[k]]=[p[k],p[i]]}
+  let o="";
+  for(let j=0;j<_R;j++){const b=atob(_D[p[j]]);for(let q=0;q<b.length;q++)o+=String.fromCharCode(b.charCodeAt(q)^(r()&255))}
+  return o;
+};
 
 ["tt_ai_prov","tt_ai_model","tt_ai_key"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});   /* 예전 '플레이어 API 연결'로 저장된 키 정리 */
 const inClaude=()=>!!(window.claude&&typeof window.claude.use==="function");
